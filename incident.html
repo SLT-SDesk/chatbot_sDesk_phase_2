@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Incident Details</title>
+    <link rel="stylesheet" href="incident.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+
+<body>
+    <div class="incident-container">
+        <!-- Header -->
+        <div class="incident-header">
+            <h1>Incident Details</h1>
+            <p class="reported-by">Reported by <span id="reporter-id">020262</span></p>
+        </div>
+
+        <!-- Form -->
+        <form id="incident-form" class="incident-form">
+            <!-- Row: Incident Type, Category, Location -->
+            <div class="form-row type-row">
+                <div class="form-group incident-type-group">
+                    <label for="incident-type">Select Incident Type :</label>
+                </div>
+                <div class="form-group category-group">
+                    <label>Category:</label>
+                    <button type="button" class="add-btn" id="add-category-btn" title="Add Category">
+                        <i class="fa-solid fa-plus"></i>
+                    </button>
+                    <span class="selected-tag" id="category-tag" style="display:none;">
+                        <span class="tag-text"></span>
+                        <button type="button" class="tag-remove">&times;</button>
+                    </span>
+                </div>
+                <div class="form-group location-group">
+                    <label>Location:</label>
+                    <button type="button" class="add-btn" id="add-location-btn" title="Add Location">
+                        <i class="fa-solid fa-plus"></i>
+                    </button>
+                    <span class="selected-tag" id="location-tag" style="display:none;">
+                        <span class="tag-text"></span>
+                        <button type="button" class="tag-remove">&times;</button>
+                    </span>
+                </div>
+            </div>
+
+            <!-- Description -->
+            <div class="form-group description-group">
+                <label for="description">Description:</label>
+                <textarea id="description" name="description" rows="6"
+                    placeholder="Enter Description here..."></textarea>
+            </div>
+
+            <!-- Priority & Attachment Row -->
+            <div class="form-row bottom-row">
+                <div class="form-group priority-group">
+                    <label for="priority">Priority :</label>
+                    <select id="priority" name="priority">
+                        <option value="">Select One</option>
+                        <option value="low">Low</option>
+                        <option value="medium">Medium</option>
+                        <option value="high">High</option>
+                        <option value="critical">Critical</option>
+                    </select>
+                </div>
+                <div class="form-group attachment-group">
+                    <label>Attachment:</label>
+                    <label for="attachment" class="file-btn">Choose A File</label>
+                    <input type="file" id="attachment" name="attachment" hidden>
+                    <span class="file-name" id="file-name"></span>
+                </div>
+            </div>
+
+            <!-- Submit -->
+            <div class="form-actions">
+                <button type="submit" class="submit-btn" id="submit-btn">Submit</button>
+            </div>
+        </form>
+
+        <!-- Category Modal -->
+        <div class="modal-overlay" id="category-modal">
+            <div class="modal">
+                <div class="modal-header">
+                    <h3>Select Category</h3>
+                    <button type="button" class="modal-close" id="close-category-modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <ul class="option-list" id="category-list">
+                        <li data-value="Hardware">Hardware</li>
+                        <li data-value="Software">Software</li>
+                        <li data-value="Network">Network</li>
+                        <li data-value="Security">Security</li>
+                        <li data-value="Other">Other</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Location Modal -->
+        <div class="modal-overlay" id="location-modal">
+            <div class="modal">
+                <div class="modal-header">
+                    <h3>Select Location</h3>
+                    <button type="button" class="modal-close" id="close-location-modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <ul class="option-list" id="location-list">
+                        <li data-value="Floor 1">Floor 1</li>
+                        <li data-value="Floor 2">Floor 2</li>
+                        <li data-value="Floor 3">Floor 3</li>
+                        <li data-value="Server Room">Server Room</li>
+                        <li data-value="Remote">Remote</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="incident.js"></script>
+</body>
+
+</html>

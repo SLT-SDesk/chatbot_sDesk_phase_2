@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Assistant</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+
+<body>
+    <div class="background-glow"></div>
+
+    <div class="main-container">
+        <header class="chat-header">
+            <div class="logo-area">
+                <div class="bot-avatar">
+                    <i class="fa-solid fa-robot"></i>
+                </div>
+                <div class="header-text">
+                    <h1>AI Mate</h1>
+                    <span class="status-badge"><span class="dot"></span> Online</span>
+                </div>
+            </div>
+            <button class="theme-toggle" id="theme-btn"><i class="fa-solid fa-moon"></i></button>
+        </header>
+
+        <div class="chat-messages" id="chat-box">
+            <div class="message bot-message">
+                <div class="message-content">
+                    Hello! I'm your AI Mate. Ask me anything!
+                </div>
+                <div class="message-time">Just now</div>
+            </div>
+        </div>
+
+        <div class="input-area">
+            <div class="input-wrapper">
+                <input type="text" id="user-input" placeholder="Describe your issue..." autocomplete="off">
+                <button id="send-btn"><i class="fa-solid fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
