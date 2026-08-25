@@ -15,13 +15,6 @@ from unittest.mock import MagicMock
 # ── Make sure server.py is importable from the same folder ────────────────────
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-# ── Stub huggingface_hub so we don't need a real API key for these tests ──────
-hf_mock = MagicMock()
-sys.modules["huggingface_hub"] = hf_mock
-
-# ── Stub flask_cors (optional, prevents ImportError if not installed) ──────────
-sys.modules["flask_cors"] = MagicMock()
-
 # ── Now import the engine from YOUR server.py ─────────────────────────────────
 try:
     from server import TroubleshootingEngine
